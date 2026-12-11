@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin_
+Disallow: /login_admin.php
+Disallow: /uploads/
+Disallow: /includes/
+Allow: /

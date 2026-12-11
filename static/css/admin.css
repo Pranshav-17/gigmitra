@@ -1,0 +1,36 @@
+/* GigMitra Admin Console — separate layout used by every admin_*.php page */
+.admin-body{background:#F6EFE5;color:#2B2118}
+[data-theme="dark"] .admin-body{background:#17110C}
+.admin-shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.admin-side{background:linear-gradient(180deg,#2A1D14,#3A281C);color:#E5D6C4;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.admin-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;padding:4px 8px 22px}
+.admin-brand small{display:block;font-weight:500;font-size:.7rem;color:#F3B95F;letter-spacing:.08em;text-transform:uppercase}
+.admin-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#C2573A,#E9A23B);color:#2A1D14;font-weight:800}
+.admin-side nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.admin-side nav a,.admin-side-foot a{display:flex;align-items:center;gap:12px;color:#E5D6C4;text-decoration:none;padding:10px 12px;border-radius:10px;font-size:.9rem;transition:background .15s}
+.admin-side nav a:hover,.admin-side-foot a:hover{background:rgba(255,255,255,.07)}
+.admin-side nav a.is-active{background:rgba(42,157,143,.22);color:#fff;box-shadow:inset 3px 0 0 #C2573A}
+.admin-side .ai{width:22px;text-align:center;opacity:.9}
+.admin-side-foot{border-top:1px solid rgba(255,255,255,.1);padding-top:10px;margin-top:10px}
+.admin-content{min-width:0;display:flex;flex-direction:column}
+.admin-top{display:flex;align-items:center;gap:14px;padding:14px 28px;background:#fff;border-bottom:1px solid #EBDDCB;position:sticky;top:0;z-index:5}
+[data-theme="dark"] .admin-top{background:#211812;border-color:#3A2C21}
+.admin-title{font-size:1.15rem}
+.admin-top-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.admin-chip{background:#FBE9E1;color:#8F3A22;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600}
+.admin-burger{display:none;background:none;border:0;font-size:1.4rem;color:inherit;cursor:pointer}
+.admin-main{padding:26px 28px 60px;max-width:1280px;width:100%}
+.admin-main h1{font-size:1.5rem;margin:0 0 16px}
+.admin-main .wrap{max-width:none;padding:0;width:100%}
+.admin-main table{background:#fff;border-radius:12px;overflow:hidden}
+[data-theme="dark"] .admin-main table{background:#2A1E15}
+.admin-main .panel,.admin-main .card,.admin-main .stat-card{box-shadow:0 2px 10px rgba(15,23,42,.06);border-radius:14px}
+/* admin login */
+.admin-login-body{background:radial-gradient(circle at 20% 10%,#5A3A26,#1E140D 60%);min-height:100vh}
+.admin-login-body .site-header{background:transparent;border:0}
+.admin-login-body .site-header *{color:#E2E8F0}
+.admin-login-body .auth-card,.admin-login-body .form-card{background:#fff;color:#2B2118;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.admin-login-body .site-footer{background:transparent;color:#C9B6A2;border:0}
+@media(max-width:900px){.admin-shell{grid-template-columns:1fr}.admin-side{position:fixed;left:-280px;width:260px;z-index:20;transition:left .2s}.admin-side.is-open{left:0}.admin-burger{display:block}.admin-main{padding:18px 14px 50px}.admin-top{padding:12px 14px}.admin-chip{display:none}}
+.admin-login-body .footer-cols *,.admin-login-body .footer-brand,.admin-login-body .footer-cols h4{color:#C9B6A2!important}
+.admin-login-body .site-footer .footer-inner{border-color:rgba(255,255,255,.12)}

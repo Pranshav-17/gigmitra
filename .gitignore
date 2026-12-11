@@ -1,0 +1,9 @@
+# local settings and private files
+config.local.php
+logs/*.log
+uploads/avatars/*
+uploads/covers/*
+uploads/verification/*
+!uploads/**/.gitkeep
+!uploads/**/.htaccess
+*.zip
