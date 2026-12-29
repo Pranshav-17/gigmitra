@@ -57,11 +57,13 @@ define("DEMO_MODE", APP_ENV !== 'production');
 // DEMO mode: the pay button simulates a successful payment so the
 // whole flow can be shown without an internet connection or account.
 // NEVER put the secret in JavaScript or commit it to a public repo.
-// Better: set GM_RZP_KEY_ID / GM_RZP_KEY_SECRET / GM_RZP_WEBHOOK_SECRET as environment variables.
+// Put your keys in config.local.php (copy config.local.example.php), which is
+// never uploaded to GitHub, or set GM_RZP_KEY_ID / GM_RZP_KEY_SECRET /
+// GM_RZP_WEBHOOK_SECRET as environment variables.
 // ------------------------------------------------------------
-define("RAZORPAY_KEY_ID", env_or('GM_RZP_KEY_ID', "YOUR_KEY_ID"));
-define("RAZORPAY_KEY_SECRET", env_or('GM_RZP_KEY_SECRET', "YOUR_KEY_SECRET"));
-define("RAZORPAY_WEBHOOK_SECRET", env_or('GM_RZP_WEBHOOK_SECRET', ""));   // set the same value in Razorpay Dashboard -> Webhooks
+define("RAZORPAY_KEY_ID", trim(env_or('GM_RZP_KEY_ID', defined('LOCAL_RZP_KEY_ID') ? LOCAL_RZP_KEY_ID : "YOUR_KEY_ID")));
+define("RAZORPAY_KEY_SECRET", trim(env_or('GM_RZP_KEY_SECRET', defined('LOCAL_RZP_KEY_SECRET') ? LOCAL_RZP_KEY_SECRET : "YOUR_KEY_SECRET")));
+define("RAZORPAY_WEBHOOK_SECRET", trim(env_or('GM_RZP_WEBHOOK_SECRET', defined('LOCAL_RZP_WEBHOOK_SECRET') ? LOCAL_RZP_WEBHOOK_SECRET : "")));   // set the same value in Razorpay Dashboard -> Webhooks
 define("RAZORPAY_DEMO_MODE", RAZORPAY_KEY_ID === "YOUR_KEY_ID" || RAZORPAY_KEY_SECRET === "YOUR_KEY_SECRET");
 
 // Safety net: a live site must never fall back to fake payments.

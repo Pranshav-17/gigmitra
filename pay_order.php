@@ -44,6 +44,11 @@ if ($open) {
     $rzp_order_id = "order_demo" . $order_id . bin2hex(random_bytes(4));
   } else {
     // Server-to-server call: create the order with Razorpay using the secret key.
+    if (!function_exists('curl_init')) {
+        error_log("GigMitra: PHP cURL extension is off, cannot reach Razorpay.");
+        set_flash("Payments are not available: the PHP cURL extension is turned off on this server.", "error");
+        redirect("order_detail.php?id=" . $order_id);
+    }
     $payload = json_encode(["amount" => $amount_paise, "currency" => "INR", "receipt" => "gigmitra_" . $order_id]);
     $ch = curl_init("https://api.razorpay.com/v1/orders");
     curl_setopt_array($ch, [
@@ -54,12 +59,24 @@ if ($open) {
         CURLOPT_USERPWD => RAZORPAY_KEY_ID . ":" . RAZORPAY_KEY_SECRET,
         CURLOPT_TIMEOUT => 20,
     ]);
+    // XAMPP on Windows usually has no certificate list set up for cURL, which makes every
+    // secure call fail. Use the certificate bundle that XAMPP itself ships with.
+    if (!ini_get('curl.cainfo')) {
+        $xampp = dirname(rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT'] ?? ''), '/'));
+        foreach ([$xampp . '/apache/bin/curl-ca-bundle.crt', $xampp . '/php/extras/ssl/cacert.pem'] as $ca) {
+            if (is_file($ca)) { curl_setopt($ch, CURLOPT_CAINFO, $ca); break; }
+        }
+    }
     $resp = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curl_error = curl_error($ch);
     curl_close($ch);
     $data = json_decode((string) $resp, true);
     if ($code !== 200 || empty($data['id'])) {
-        set_flash("Could not start the payment. Please try again.", "error");
+        $why = $curl_error !== '' ? $curl_error : ($data['error']['description'] ?? "HTTP $code");
+        error_log("GigMitra: Razorpay order creation failed for order $order_id: $why");
+        // While developing, show the real reason (for example a wrong key) so it can be fixed quickly.
+        set_flash("Could not start the payment. Please try again." . (APP_ENV !== 'production' ? " (Razorpay: $why)" : ""), "error");
         redirect("order_detail.php?id=" . $order_id);
     }
     $rzp_order_id = $data['id'];
@@ -93,7 +110,7 @@ require "includes/header.php";
     </form>
 
     <?php if (RAZORPAY_DEMO_MODE): ?>
-      <p class="flash flash-info">Demo mode: no real money moves. Add your Razorpay test keys in <code>config.php</code> to use the real checkout.</p>
+      <p class="flash flash-info">Demo mode: no real money moves. Add your Razorpay test keys in <code>config.local.php</code> to use the real checkout.</p>
       <button class="btn-primary" id="pay-btn" type="button"
               onclick="this.disabled=true;this.textContent='Processing...';document.getElementById('rzp_pid').value='pay_demo'+Date.now();document.getElementById('verify-form').submit();">Pay &#8377;<?= (int)$payable ?> (demo)</button>
     <?php else: ?>

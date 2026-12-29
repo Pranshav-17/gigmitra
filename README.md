@@ -62,3 +62,12 @@ Tools: `tools/generate_seed.py` rebuilds the bulk demo data inside `schema.sql`;
 - **One-click viva preparation:** import `viva_prep.sql` in phpMyAdmin. It moves the original demo dates up to today (`refresh_demo_dates.sql`) and gives the demo provider Ishita Nair (`ishita.nair@gigmitra.demo`) two Technical gigs, a Non-technical home service, working hours and a recent order history with reviews (`demo_listings.sql`). Safe to import more than once.
 - Fixed: the customer Saved page showed PHP warnings and every seller as "New seller".
 
+
+## Turning on real Razorpay payments (test mode, no real money)
+1. Sign up free at **dashboard.razorpay.com** and switch the dashboard to **Test Mode** (toggle at the top).
+2. Go to **Account & Settings → API Keys → Generate Key**. Copy the **Key ID** (starts with `rzp_test_`) and the **Key Secret** (shown only once).
+3. In the `gigmitra` folder, open `config.local.php` (make a copy of `config.local.example.php` with that name if it is missing) in Notepad and paste the two keys between the quotes. Save.
+4. Book any order and click **Pay**: the real Razorpay checkout opens. Pay with UPI ID `success@razorpay`, or with any test card from Razorpay's documentation (Test Card Details page).
+
+`config.local.php` is in `.gitignore`, so the secret key is never uploaded to GitHub. Remove or blank the keys and the site goes back to demo mode.
+If the page says "Razorpay: Authentication failed", a key was copied wrongly; any other message is shown the same way while the site is in development mode.
